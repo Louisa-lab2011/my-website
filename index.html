@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width",initial-scale=1.0">
+<title>STUDENT LEARNING HUB</title>
+
+<style>
+	*{
+	
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+	scroll-behavior:smooth;
+	}
+
+	body {
+	font-family: Arial, sans-serif;
+	background:#F8F3FF;
+	color:#39205D;
+	}
+
+	nav {
+	background:#E9D8FF;
+	padding: 18px 7%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	box-shadow: 0 3px 15px #BFA2E655;
+	}
+
+	.logo {
+	font-size: 22px;
+	font-weight: bold;
+	color: #6025A5;
+	}
+
+ 	nav a {
+	margin: 0 15px;
+	color: #482477;
+	text-decoration: none;
+	margin: 0 10px;
+	font-weight: bold;
+	transition: .3s
+	}
+
+	nav a:hover {
+	color: #A45BEB;
+	background: #642B9C;
+	padding: 8px 12px;
+	border-radius: 10px
+	}
+
+	.hero {
+	padding: 85px 8%;
+	background: linear-gradient(120deg,#E9D5FF,#C9A7F5,#F5E9FF);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 30px;
+	min-height: 390px;
+	}
+
+	.hero h1 {
+	font-size: clamp(35px,5vw,58px);
+	color: #51258A;
+	margin-bottom: 15px;
+	}
+
+	.hero p {
+	font-size: 18px;
+	color: #51258A;
+	margin-bottom: 15px;
+	}
+
+	.hero-art {
+	font-size: 45px;
+	animation: float 3s ease-in-out infinite;
+	}
+
+	@keyframes float {
+	50% { transform: translateY(-15px); }
+	}
+
+	.btn {
+	display: inline-block;
+	background: #7435B5;
+	color: white;
+	text-decoration: none;
+	padding: 13px 24px;
+	border-radius: 30px;
+	transition: .3s;
+	}
+
+	.btn:hover {
+	background: #4D197F;
+	transform: translateY(-4px);
+	box-shadow: 0 8px 20px #7435B566;
+	}
+
+	.search {
+	padding: 12px;
+	width: min(100%, 340px);
+	border: 2px solid #C9A7F5;
+	border-radius: 25px;
+	margin: 0 0 20px;
+	outline: none;
+	}
+
+	.search:focus {
+	border-color: #7435B5;
+	box-shadow: 0 0 10px #C9A7F5;
+	}
+
+	section {
+	padding: 55px 7%;
+	}
+
+	.section-title {
+	text-align: center;
+	font-size: 30px;
+	color: #652E9E;
+	margin-bottom: 30px;
+	}
+
+	.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-	fit,minmax(180px,1fr));
+	gap: 20px;
+	align-items: start;
+	}
+
+	.card {
+	background: white;
+	padding: 20px;
+	border-radius: 15px;
+	text-align: center;
+	box-shadow: 0 4px 10px;
+	transition: .35s;
+	border: 1px solid #E6D5FA;
+	display: flex;
+	flex-direction: column;
+	}
+
+	.card:hover {
+	transform: translateY(-10px);
+	box-shadow: 0 12px 28px #8B50C755;
+	background: #F0E4FF;
+	}
+
+	.card .icon {
+	font-size: 40px;
+	margin-bottom: 10px;
+	}
+
+	.card h3 {
+	color: #642B9C;
+	margin-bottom: 10px;
+	font-size: 20px;
+	min-height: 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	}
+
+	card p {
+	flex: 1;
+	}
+
+
+	.card a {
+	display: inline-block;
+	margin-top: 15px;
+	color: #7539B3;
+	font-weight: bold;
+	text-decoration: none;
+	}
+
+	.card a:hover {
+	color: #32105B;
+	}
+
+	.tips {
+	background: linear-gradient(120deg,#7135AB,#A879DB);
+	color: white;
+	border-radius: 22px;
+	padding: 35px;
+	text-align: center;
+	box-shadow: 0 8px 20px #6932A533;
+	}
+
+	.tips h2 {
+	margin-bottom: 15px;
+	}
+
+	.quick a {
+	background: #EAD9FF;
+	padding: 22px;
+	border-radius: 15px;
+	text-align: center;
+	color: #54248A;
+	text-decoration: none;
+	font-weight: bold;
+	transition: .3s;
+	}
+
+	.quick a:hover {
+	background: #7135AB;
+	color: white;
+	transform: scale(1.05);
+	}
+
+	.about {
+	text-align: center;
+	line-height: 1.9;
+	max-width: 750px;
+	margin: auto;
+	}
+
+	footer {
+	background: #32164F;
+	color: white;
+	text-align: center;
+	padding: 10px;
+	line-height: 2;
+	}
+
+	@media(max-width:650px) {
+	nav {
+	flex-direction: column;
+	gap: 15px;
+	}
+	
+
+	nav a {
+	color: #32164F
+	text-decoration: none;
+	font-weight: bold;
+	padding: 8px 12px;
+	border-radius: 10px;
+	transition: 0.3s;
+	margin: 5px;
+	font-size: 13px;
+	}
+
+	.hero {
+	flex-direction: column;
+	text-align: center;
+	padding: 55px 7%;
+	}
+
+	.hero-art {
+	font-size: 75px;
+	} 
+
+	section {
+	padding: 40px 6%;
+	}
+	
+
+	.grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap:15px;
+	}
+	 
+	
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">Student Learning Hub</div>
+<div>
+<a href="#home">HOME</a>
+<a href="#subjects">SUBJECTS</a>
+<a href="#tips">STUDY PLANNER</a>
+<a href="#about">ABOUT</a>
+</div>
+</nav>
+
+<div class="hero" id="home">
+<div>
+<h1>Student Learning Hub</h1>
+<h2>Learn Today, Lead Tomorrow.</h2>
+<br>
+<p>Your ultimate learning companion! Explore lessons,discover knowledge,and achieve your academic goals.</p>
+
+<input class="search" type="search"
+placeholder="Search your lessons...">
+
+<br>
+<a href="#subjects" class="btn">Explore now</a>
+</div>
+
+<div class="hero-art">Sparkling Knowledge</div>
+</div>
+
+<section id="subjects">
+<h2>Explore your subjects</h2>
+<p>Choose a subject to start learning.</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">1️⃣</div>
+<h3>Mathematics</h3>
+<p>Numbers, Equations, and problem-solving.</p>
+<a href="https://www.khanacademy.org/math" target="_blank">Explore</a>
+</div>
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>Science</h3>
+<p>Discover nature, life and the universe.</p>
+<a href="https://www.khanacademy.org/science" target="_blank">Explore</a>
+</div>
+
+<div class="card">
+<div class="icon">📚</div>
+<h3>English</h3>
+<p>Improve your reading and writing skills.</p>
+<a href="https://www.khanacademy.org/ela" target="_blank">Explore</a>
+</div>
+
+
+<div class="card">
+<div class="icon">🌏</div>
+<h3>Araling Panlipunan</h3>
+<p>Explore history,culture and society.</p>
+<a href="https://en.wikipedia.org/wiki/history_of_the_Philippines" target="_blank">Explore</a>
+</div>
+
+
+<div class="card">
+<div class="icon">🖥️</div>
+<h3>TLE/ICT</h3>
+<p>Computers and html.</p>
+<a href="https://www.khanacademy.org/computing" target="_blank">Explore</a>
+</div>
+
+<div class="card">
+<div class="icon">🦅 </div>
+<h3>Filipino</h3>
+<p>Language and Literature.</p>
+<a href="https://tl.wikipedia.org/wiki/Wikang_Filipino" target="_blank">Explore</a>
+</div>
+
+</div>
+</section>
+
+
+<section id="tips">
+<div class="tips">
+<h2>Todays Study Tips</h2>
+<p>Study a little everyday.
+Stay focused. Take breaks and believe in yourself.</p>
+<br>
+<h3>Small efforts lead to big achievements</h3>
+</div>
+</section>
+
+<section id="planner">
+<h2>Study Planner Tips</h3>
+
+<div class="card">
+<h3>Monday-Math Day</h3>
+<input type="checkbox">Review Fractions.</p>
+<input type="checkbox">Answer 10 Practice Problems.</p>
+<input type="checkbox">Finish Math Homework.</p>
+</div>
+
+<div class="card">
+<h3>Tuesday-English</h3>
+<input type="checkbox">Read 1 Story.</p>
+<input type="checkbox">Learn new words.</p>
+<input type="checkbox">Write summary.</p>
+</div>
+
+<div class="card">
+<h3>Wednesday-Science Day</h3>
+<input type="checkbox">Review Science notes.</p>
+<input type="checkbox">Watch 1 Science video.</p>
+<input type="checkbox">Make reviewer.</p>
+</div>
+
+<div class="card">
+<h3>My Goal this week</h3>
+<p>I will finish all my homework before deadline/checking.</p>
+<p>I will study 30 minutes every day.</p>
+
+</section>
+
+<h2 class="section-title">Quick-Access</h2>
+<div class="quick">
+<a href="#subjects">Study Materials</a>
+<a href="#tips">Study Planner</a>
+<a href="#about">Useful Resources</a>
+</div>
+</section>
+
+
+<section id="about">
+<h2 class="section-title">About our Hub</h2>
+<div class="about">
+<p>Student learning hub is an educational website designed to help students learn,review lessons,and develop good study habits.</p>
+<p>Our mission is to make learning easier ,more accessible,and enjoyable for everyone.</p>
+<br>
+<a href="#home" class="btn">Back to Top</a>
+</div>
+</section>
+
+<footer>
+<h3>Student Learning Hub</h3>
+<p>Learn, Explore, Grow</p>
+<p> 2026 Student Learning Hub</p>
+<p>Made with love for Students</p>
+</footer>
+
+</body>
+</html>
